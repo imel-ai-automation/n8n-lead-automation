@@ -1,0 +1,51 @@
+{
+  "name": "TP01 - Error Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "628660fd-8d97-49c5-8fe5-8a80a3831d00",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "notifications@example.com",
+        "subject": "ALERT - n8n workflow error",
+        "emailType": "text",
+        "message": "=An n8n workflow failed.\n\nWorkflow: {{ $json.workflow.name }}\nNode: {{ $json.execution?.lastNodeExecuted }}\nError: {{ $json.execution?.error?.message }}\nExecution ID: {{ $json.execution?.id }}\nTimestamp: {{ $now.toISO() }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "f1b11fa7-e146-4feb-8a32-56cca675eb40",
+      "name": "Send a message"
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": false
+}

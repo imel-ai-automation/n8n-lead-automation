@@ -1,0 +1,98 @@
+:root {
+  color-scheme: light;
+  color: #172f29;
+  background: #edf2eb;
+  font-family: system-ui, sans-serif;
+  font-synthesis: none;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 72px);
+  max-width: 1190px;
+  margin: 0 auto;
+  padding: clamp(28px, 8vw, 120px) clamp(18px, 5vw, 56px);
+}
+
+.intro { padding-top: 20px; }
+h1 {
+  margin: 0;
+  font: normal clamp(2.4rem, 4.65vw, 4.35rem)/1.02 Georgia, serif;
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+}
+
+.intro p {
+  max-width: 30ch;
+  margin: 20px 0 0;
+  color: #435951;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+  padding: clamp(20px, 4vw, 36px);
+  background: #fff;
+  border: 1px solid #d5e0d8;
+  border-radius: 22px;
+  box-shadow: 0 14px 40px #183a2110;
+}
+
+.full-width { grid-column: 1 / -1; }
+.field { display: grid; gap: 7px; }
+label { font-size: .9rem; font-weight: 650; }
+
+input, textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #899e92;
+  border-radius: 9px;
+  background: #fcfdfc;
+  color: inherit;
+  font: inherit;
+}
+
+textarea { resize: vertical; min-height: 106px; }
+textarea::placeholder { color: #52675e; }
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 9px;
+  color: #fff;
+  background: #215346;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover { background: #153f34; }
+button:disabled { opacity: .7; cursor: wait; }
+:focus-visible { outline: 3px solid #377563; outline-offset: 3px; }
+.status { margin: 12px 0 0; line-height: 1.5; }
+.status:empty { margin: 0; }
+.status[data-state="error"] { color: #921f22; }
+
+@media (max-width: 900px) {
+  .page { grid-template-columns: minmax(0, 1fr); max-width: 650px; }
+  .intro { padding-top: 0; }
+  .intro p { max-width: 44ch; }
+}
+
+@media (max-width: 480px) {
+  .card { grid-template-columns: minmax(0, 1fr); }
+  button { width: 100%; }
+}

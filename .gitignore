@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+/TP01 - Lead Automation.json
+/TP01 - Error Handler.json
