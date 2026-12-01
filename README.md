@@ -24,17 +24,14 @@ You need Python 3.9 or later, an n8n instance, and Google Sheets and Gmail crede
    ```
 
 4. Configure a Gmail credential and your test recipient in the Gmail nodes of both workflows. In the settings for **TP01 - Lead Automation**, select **TP01 - Error Handler** as the **Error workflow**. Save both workflows and publish **TP01 - Lead Automation**.
-5. Set `N8N_WEBHOOK_URL` to the production webhook URL and `N8N_API_KEY` to the secret from step 2. Flask reads both values from its environment.
+5. In `.env`, set `N8N_WEBHOOK_URL` to the production webhook URL and `N8N_API_KEY` to the secret from step 2. The Flask CLI loads `.env` when you start it from the project directory. Restart Flask after editing the file.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r requirements.txt
 cp .env.example .env
-# Edit .env and wrap values in single quotes where needed.
-set -a
-source .env
-set +a
+# Edit .env before starting Flask.
 python3 -m flask --app demo.app run --host 127.0.0.1 --port 5000
 ```
 
@@ -48,6 +45,9 @@ bash tests/test_api.sh --local
 
 # Test the n8n webhook configured in your environment.
 # This adds a test lead and sends an email to the configured recipient.
+set -a
+source .env
+set +a
 bash tests/test_api.sh
 ```
 
