@@ -1,5 +1,5 @@
 {
-  "name": "TP01 - Error Handler",
+  "name": "Lead Automation Error Handler",
   "nodes": [
     {
       "parameters": {},
@@ -27,7 +27,7 @@
         0
       ],
       "id": "f1b11fa7-e146-4feb-8a32-56cca675eb40",
-      "name": "Send a message"
+      "name": "Send Error Alert"
     }
   ],
   "connections": {
@@ -35,7 +35,7 @@
       "main": [
         [
           {
-            "node": "Send a message",
+            "node": "Send Error Alert",
             "type": "main",
             "index": 0
           }

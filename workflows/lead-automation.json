@@ -1,5 +1,5 @@
 {
-  "name": "TP01 - Lead Automation",
+  "name": "Lead Automation",
   "nodes": [
     {
       "parameters": {
@@ -109,7 +109,7 @@
         16
       ],
       "id": "1b4e2132-eb23-4c8a-834a-8c4dbdff0bfc",
-      "name": "If"
+      "name": "Is Priority Lead?"
     },
     {
       "parameters": {
@@ -139,7 +139,7 @@
         -80
       ],
       "id": "c2f93c4f-400f-41bc-beb8-0d7ab81fa503",
-      "name": "Edit Fields"
+      "name": "Set Priority Status"
     },
     {
       "parameters": {
@@ -169,7 +169,7 @@
         112
       ],
       "id": "7952fe4c-459d-4d85-b112-5bb9b3629058",
-      "name": "Edit Fields1"
+      "name": "Set Standard Status"
     },
     {
       "parameters": {
@@ -311,7 +311,7 @@
         16
       ],
       "id": "cf12031b-d620-48bc-a974-9f4e2b44f389",
-      "name": "Append row in sheet"
+      "name": "Save Lead to Google Sheets"
     },
     {
       "parameters": {
@@ -324,11 +324,11 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        1264,
+        1488,
         16
       ],
       "id": "824609e9-4728-4086-b029-8ae18034fc10",
-      "name": "Send a message"
+      "name": "Send Lead Notification"
     },
     {
       "parameters": {
@@ -379,7 +379,7 @@
         112
       ],
       "id": "02f050ee-afe3-4522-bad6-bbf4834cf882",
-      "name": "Respond to Webhook"
+      "name": "Reject Invalid Lead"
     },
     {
       "parameters": {
@@ -392,11 +392,11 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
       "position": [
-        1488,
+        1264,
         16
       ],
       "id": "09536bc8-817b-4f14-aa46-cda5e2d0a3cc",
-      "name": "Respond to Webhook1"
+      "name": "Confirm Lead Saved"
     },
     {
       "parameters": {
@@ -482,7 +482,7 @@
         -176
       ],
       "id": "0b770f71-8b20-4871-b896-793b017a94da",
-      "name": "Respond to Webhook2"
+      "name": "Reject Duplicate Lead"
     },
     {
       "parameters": {
@@ -516,25 +516,25 @@
       "main": [
         [
           {
-            "node": "If",
+            "node": "Is Priority Lead?",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "If": {
+    "Is Priority Lead?": {
       "main": [
         [
           {
-            "node": "Edit Fields",
+            "node": "Set Priority Status",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Edit Fields1",
+            "node": "Set Standard Status",
             "type": "main",
             "index": 0
           }
@@ -552,33 +552,33 @@
         ]
       ]
     },
-    "Edit Fields": {
+    "Set Priority Status": {
       "main": [
         [
           {
-            "node": "Append row in sheet",
+            "node": "Save Lead to Google Sheets",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Edit Fields1": {
+    "Set Standard Status": {
       "main": [
         [
           {
-            "node": "Append row in sheet",
+            "node": "Save Lead to Google Sheets",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Append row in sheet": {
+    "Save Lead to Google Sheets": {
       "main": [
         [
           {
-            "node": "Respond to Webhook1",
+            "node": "Confirm Lead Saved",
             "type": "main",
             "index": 0
           }
@@ -596,7 +596,7 @@
         ],
         [
           {
-            "node": "Respond to Webhook",
+            "node": "Reject Invalid Lead",
             "type": "main",
             "index": 0
           }
@@ -618,7 +618,7 @@
       "main": [
         [
           {
-            "node": "Respond to Webhook2",
+            "node": "Reject Duplicate Lead",
             "type": "main",
             "index": 0
           }
@@ -643,11 +643,11 @@
         ]
       ]
     },
-    "Respond to Webhook1": {
+    "Confirm Lead Saved": {
       "main": [
         [
           {
-            "node": "Send a message",
+            "node": "Send Lead Notification",
             "type": "main",
             "index": 0
           }

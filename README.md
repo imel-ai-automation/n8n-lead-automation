@@ -21,13 +21,15 @@ You need Python 3.9 or later, an n8n instance, and Google Sheets and Gmail crede
 
 1. Import [`error-handler.json`](workflows/error-handler.json) and [`lead-automation.json`](workflows/lead-automation.json) into n8n using **Import from File**.
 2. In the **Webhook** node, create and select a **Header Auth** credential. Set the header name to `X-API-Key` and choose a secret value.
-3. Create a test spreadsheet in Google Sheets. Add the headers below as separate cells in the first row. Select the same spreadsheet and tab in both **Look Up Lead** and **Append row in sheet**. The workflow sends only these fields and writes their values without asking Sheets to interpret the submitted text.
+3. Create a test spreadsheet in Google Sheets. Add the headers below as separate cells in the first row. Select the same spreadsheet and tab in both **Look Up Lead** and **Save Lead to Google Sheets**. The workflow sends only these fields and writes their values without asking Sheets to interpret the submitted text.
 
    ```text
    nom | email | entreprise | budget | budget_ttc | besoin | statut | commission | date_creation
    ```
 
-4. Configure a Gmail credential and your test recipient in the Gmail nodes of both workflows. In the settings for **TP01 - Lead Automation**, select **TP01 - Error Handler** as the **Error workflow**. Save both workflows and publish **TP01 - Lead Automation**.
+   The export uses the original webhook path, request keys, and sheet headers so that existing installations can keep using their current configuration. The headers correspond to full name, email, company, budget, tax-inclusive budget, request, status, commission, and creation time.
+
+4. Configure a Gmail credential and your test recipient in the Gmail nodes of both workflows. In the settings for **Lead Automation**, select **Lead Automation Error Handler** as the **Error workflow**. Save both workflows and publish **Lead Automation**.
 5. In `.env`, set `N8N_WEBHOOK_URL` to the production webhook URL and `N8N_API_KEY` to the secret from step 2. The Flask CLI loads `.env` when you start it from the project directory. Restart Flask after editing the file.
 
 ```bash
@@ -42,6 +44,8 @@ python3 -m flask --app demo.app run --host 127.0.0.1 --port 5000
 Open the [local form](http://127.0.0.1:5000) and try the sample data in the [demo walkthrough](docs/screenshots/README.md).
 
 ## Tests
+
+GitHub Actions runs the Flask tests on Python 3.9 and 3.13 after each push.
 
 ```bash
 # Test Flask against a simulated n8n webhook.
