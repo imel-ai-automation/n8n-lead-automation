@@ -82,6 +82,16 @@ class DemoTests(unittest.TestCase):
         webhook.side_effect = URLError("offline")
         self.assertEqual(self.client.post("/api/leads", json=self.lead).status_code, 502)
 
+    @patch("demo.app.webhook_status", return_value=404)
+    def test_logs_unexpected_upstream_status_without_exposing_credentials(self, webhook):
+        with self.assertLogs(self.app.logger, level="WARNING") as logs:
+            response = self.client.post("/api/leads", json=self.lead)
+        webhook.assert_called_once()
+        self.assertEqual(response.status_code, 502)
+        self.assertIn("n8n webhook returned unexpected HTTP 404.", logs.output[0])
+        self.assertNotIn(self.app.config["N8N_API_KEY"], logs.output[0])
+        self.assertNotIn(self.app.config["N8N_WEBHOOK_URL"], logs.output[0])
+
     @patch("demo.app.webhook_status")
     def test_missing_config(self, webhook):
         self.app.config["N8N_API_KEY"] = ""

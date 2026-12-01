@@ -6,12 +6,6 @@
         "assignments": {
           "assignments": [
             {
-              "id": "67cfdd26-de9f-4194-ac73-4137bcba1485",
-              "name": "=nom_majuscule",
-              "value": "={{ $json.nom.toUpperCase() }}",
-              "type": "string"
-            },
-            {
               "id": "04dc1e67-427e-4785-9b01-a99f8c251d56",
               "name": "budget_ttc",
               "value": "={{ $json.budget * 1.20 }}",
@@ -21,12 +15,6 @@
               "id": "988c189a-9137-4e8e-8b6f-04685f454a1a",
               "name": "date_creation",
               "value": "={{ $now.toISO() }}",
-              "type": "string"
-            },
-            {
-              "id": "e6fcfb64-429f-4266-9b92-1f4e60872ca5",
-              "name": "message",
-              "value": "=Hi {{ $json.nom }}, we received your automation request. Your budget is €{{ $json.budget }}.",
               "type": "string"
             }
           ]
@@ -50,7 +38,7 @@
             {
               "id": "5cef192b-b77e-40c9-a742-83af2b0cbe53",
               "name": "nom",
-              "value": "={{ $json.body.nom }}",
+              "value": "={{ $json.body.nom.trim() }}",
               "type": "string"
             },
             {
@@ -62,7 +50,7 @@
             {
               "id": "e0f3ce9f-7bfd-4f2e-916b-a5bad80641e8",
               "name": "entreprise",
-              "value": "={{ $json.body.entreprise }}",
+              "value": "={{ $json.body.entreprise.trim() }}",
               "type": "string"
             },
             {
@@ -74,7 +62,7 @@
             {
               "id": "342b171f-f60b-4ca5-a643-405140dcaa3f",
               "name": "besoin",
-              "value": "={{ $json.body.besoin }}",
+              "value": "={{ $json.body.besoin.trim() }}",
               "type": "string"
             }
           ]
@@ -136,7 +124,7 @@
             {
               "id": "35d24d3a-fa9d-4d0f-8941-7ed669734e38",
               "name": "commission",
-              "value": "={{ $json.budget * 10/100}}\n",
+              "value": "={{ $json.budget * 0.10 }}",
               "type": "number"
             }
           ]
@@ -312,7 +300,9 @@
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -352,7 +342,7 @@
           "conditions": [
             {
               "id": "96620f36-5dc2-4622-8635-e714c1d805e9",
-              "leftValue": "={{    typeof $json.body?.nom === 'string' &&   $json.body.nom.trim() !== '' &&   typeof $json.body.email === 'string' &&   /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test($json.body.email) &&   typeof $json.body.entreprise === 'string' &&   $json.body.entreprise.trim() !== '' &&   typeof $json.body.budget === 'number' &&   Number.isFinite($json.body.budget) &&   $json.body.budget >= 0 &&   typeof $json.body.besoin === 'string' &&   $json.body.besoin.trim() !== '' }}",
+              "leftValue": "={{\n  typeof $json.body?.nom === 'string' && $json.body.nom.trim() !== '' && Array.from($json.body.nom.trim()).length <= 120 &&\n  typeof $json.body.email === 'string' && Array.from($json.body.email.trim()).length <= 254 &&\n  /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test($json.body.email.trim()) &&\n  typeof $json.body.entreprise === 'string' && $json.body.entreprise.trim() !== '' && Array.from($json.body.entreprise.trim()).length <= 160 &&\n  typeof $json.body.budget === 'number' && Number.isFinite($json.body.budget) && $json.body.budget >= 0 && $json.body.budget <= 1e15 &&\n  typeof $json.body.besoin === 'string' && $json.body.besoin.trim() !== '' && Array.from($json.body.besoin.trim()).length <= 2000\n}}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -394,7 +384,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "{\n  \"success\": true,\n  \"message\": \"Lead saved and notification sent\"\n}",
+        "responseBody": "{\n  \"success\": true,\n  \"message\": \"Lead saved\"\n}",
         "options": {
           "responseCode": 201
         }
@@ -588,17 +578,6 @@
       "main": [
         [
           {
-            "node": "Send a message",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Send a message": {
-      "main": [
-        [
-          {
             "node": "Respond to Webhook1",
             "type": "main",
             "index": 0
@@ -658,6 +637,17 @@
         [
           {
             "node": "Enrich Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
             "type": "main",
             "index": 0
           }

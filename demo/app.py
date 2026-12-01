@@ -91,20 +91,22 @@ def create_app():
         url = app.config["N8N_WEBHOOK_URL"]
         api_key = app.config["N8N_API_KEY"]
         if not url.startswith(("http://", "https://")) or not api_key:
+            app.logger.warning("Set N8N_WEBHOOK_URL and N8N_API_KEY before starting Flask.")
             return {"success": False, "message": "The service is temporarily unavailable."}, 503
 
         try:
             status = webhook_status(url, api_key, lead)
         except (URLError, OSError, ValueError):
             app.logger.warning("Could not reach the n8n webhook.")
-            status = 502
+        else:
+            if status == 201:
+                return {"success": True, "message": "Your request was saved."}, 201
+            if status == 400:
+                return {"success": False, "message": "n8n rejected the request data."}, 400
+            if status == 409:
+                return {"success": False, "message": "A request already exists for this email address."}, 409
+            app.logger.warning("n8n webhook returned unexpected HTTP %s.", status)
 
-        if status == 201:
-            return {"success": True, "message": "Your request was saved."}, 201
-        if status == 400:
-            return {"success": False, "message": "n8n rejected the request data."}, 400
-        if status == 409:
-            return {"success": False, "message": "A request already exists for this email address."}, 409
         return {"success": False, "message": "We could not process your request."}, 502
 
     return app
